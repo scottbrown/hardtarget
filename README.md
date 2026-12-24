@@ -126,3 +126,11 @@ This project lives by the following goals:
 1. Do not keep persistent servers around.
 1. Gather data, do not apply policy.  AMIs are tagged with a score.  It is up to service teams to implement their own standards of what is secure.
 
+## GitHub Actions lockfile
+
+Every action used by the workflows is pinned to a commit in `.github/workflows/actions.lock`, and the `verify-lockfile` workflow fails if it is out of date. After adding a workflow or changing a `uses:` line, regenerate it and commit both together:
+
+```sh
+gh extension install github/gh-actions-lock
+gh actions-lock
+```
